@@ -1,0 +1,28 @@
+# Entorno
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+
+# Tests y datos temporales
+tests/results/
+!tests/results/.gitkeep
+tests/productivo/results/
+
+# Datos locales de prueba
+*.sqlite
+*.sqlite3
+session-*.md
+.env

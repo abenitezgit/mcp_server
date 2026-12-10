@@ -1,0 +1,27 @@
+services:
+  mcp:
+    build: .
+    container_name: docsai-mcp
+    # Red del host: el MCP habla con Docs.ai (127.0.0.1:5005) y cloudflared
+    # lo alcanza en 127.0.0.1:5050 sin exponer ningún puerto públicamente.
+    network_mode: host
+    restart: unless-stopped
+    env_file:
+      - .env
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request as u; u.urlopen('http://127.0.0.1:5050/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
